@@ -152,6 +152,19 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(t["verify"]["broken_at"], seq)
         self.req("POST", "/api/audit/reset", {})
 
+    def test_public_demo_saves_nothing(self):
+        self.assertFalse(self.req("GET", "/api/meta")[1]["public_demo"])
+        with mock.patch.dict("os.environ", {"WARDEN_PUBLIC_DEMO": "1"}), \
+                mock.patch.object(handlers.config, "save_local") as save:
+            self.assertTrue(self.req("GET", "/api/meta")[1]["public_demo"])
+            for method, path in sorted(handlers.PRIVATE_ROUTES):
+                code, err = self.req(method, path, {})
+                self.assertEqual(code, 403, path)
+                self.assertIn("public demo", err["error"])
+            self.assertEqual(self.req("POST", "/api/run", {"scenario_id": "poisoned_invoice", "agent": "scripted"})[0], 200)
+            save.assert_not_called()
+        self.assertTrue(handlers.PRIVATE_ROUTES <= set(handlers.ROUTES))
+
     def test_errors_are_plain_json(self):
         self.assertEqual(self.req("POST", "/api/run", {"scenario_id": "nope"})[0], 404)
         self.assertEqual(self.req("POST", "/api/run", {})[0], 400)

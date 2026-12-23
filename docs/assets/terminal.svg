@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 350" width="1200" height="350" role="img" aria-labelledby="t d">
   <title id="t">Run Warden</title>
-  <desc id="d">Running ./run.sh starts Warden at http://127.0.0.1:8000. Running ./test.sh runs 73 tests, all OK.</desc>
+  <desc id="d">Running ./run.sh starts Warden at http://127.0.0.1:8000. Running ./test.sh runs 74 tests, all OK.</desc>
   <defs>
     <style>
       .h { font-family: "Archivo Black", "Archivo", "Arial Black", "Helvetica Neue", Arial, sans-serif; font-weight: 900; fill: #000; }
@@ -30,7 +30,7 @@
   <text x="58" y="144" class="m t1" style="font-size:16px; fill:#B0B0B0">Warden is running at <tspan fill="#FFD600" text-decoration="underline">http://127.0.0.1:8000</tspan>  (Ctrl+C to stop)</text>
   <text x="58" y="192" class="m" style="font-size:16px; fill:#F2F2EF" clip-path="url(#c2)"><tspan fill="#FFD600">$</tspan> ./test.sh</text>
   <text x="58" y="224" class="m" style="font-size:16px; fill:#F2F2EF" clip-path="url(#c3)">.........................................................................</text>
-  <text x="58" y="256" class="m t4" style="font-size:16px; fill:#B0B0B0">Ran 73 tests in 2.277s</text>
+  <text x="58" y="256" class="m t4" style="font-size:16px; fill:#B0B0B0">Ran 74 tests in 2.277s</text>
   <text x="58" y="288" class="m t5" style="font-size:16px; fill:#B0B0B0"><tspan fill="#5FD3A6" font-weight="700">OK</tspan></text>
   <g class="cur"><rect x="84" y="274" width="10" height="18" fill="#F2F2EF" style="animation: blink 1s steps(1) infinite"/></g>
 </svg>

@@ -974,6 +974,7 @@
   }
 
   function renderOwnDataBanner() {
+    $("#public-demo").hidden = !META.public_demo;
     const own = META.using_own_data || {};
     const b = $("#own-data");
     const parts = [own.world && "your own data", own.scenarios && "your saved attacks"].filter(Boolean);

@@ -1,0 +1,15 @@
+# Hosts the Warden console on Render's free plan. Python standard library only, so nothing to install.
+services:
+  - type: web
+    name: warden
+    runtime: python
+    plan: free
+    autoDeploy: true
+    buildCommand: "true"
+    startCommand: ./run.sh --host 0.0.0.0
+    healthCheckPath: /api/meta
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: WARDEN_PUBLIC_DEMO   # shared server: nothing visitors do is saved to disk
+        value: "1"

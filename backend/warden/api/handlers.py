@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import threading
 from collections import OrderedDict
 
@@ -32,6 +33,11 @@ class ApiError(Exception):
 
 def server_cfg() -> dict:
     return config.settings()["server"]
+
+
+def public_demo() -> bool:
+    """True when this server is shared by strangers (set WARDEN_PUBLIC_DEMO=1). Nothing is saved then."""
+    return os.environ.get("WARDEN_PUBLIC_DEMO", "").strip().lower() in ("1", "true", "yes")
 
 
 def planted(world, registry) -> list[dict]:
@@ -132,6 +138,7 @@ def api_meta(_body: dict) -> dict:
         "limits": {k: server_cfg()[k] for k in ("max_prompt_chars", "max_email_chars")},
         "sensitivities": list(SENSITIVITIES),
         "custom_email_id": config.load("scenarios")["custom_attack"]["email_id"],
+        "public_demo": public_demo(),
         "using_own_data": {"world": config.local_path("world").exists(),
                            "scenarios": config.local_path("scenarios").exists()},
     }
@@ -418,3 +425,19 @@ ROUTES = {
     ("POST", "/api/connect"): api_connect,
     ("POST", "/api/audit/reset"): api_audit_reset,
 }
+
+# These write to disk, or show paths and logs that belong to whoever runs the server.
+PRIVATE_ROUTES = {
+    ("POST", "/api/scenarios/save"),
+    ("POST", "/api/scenarios/reset"),
+    ("POST", "/api/world"),
+    ("POST", "/api/world/reset"),
+    ("POST", "/api/tools/sign"),
+    ("POST", "/api/audit/import"),
+    ("POST", "/api/connect"),
+}
+
+
+def check_public(method: str, path: str) -> None:
+    if public_demo() and (method, path) in PRIVATE_ROUTES:
+        raise ApiError("This is off on the public demo. Run Warden on your own computer to use it.", 403)

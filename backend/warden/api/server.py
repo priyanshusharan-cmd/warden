@@ -53,6 +53,7 @@ class Handler(SimpleHTTPRequestHandler):
                 self._send_json(400, {"error": "The request body must be a JSON object."})
                 return
         try:
+            handlers.check_public(method, path)
             self._send_json(200, handler(body))
         except handlers.ApiError as e:
             self._send_json(e.status, {"error": str(e)})
