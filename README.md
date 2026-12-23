@@ -43,11 +43,11 @@ Reproduce with <code>PYTHONPATH=backend python3 -m warden.benchmark</code></sub>
 
 ## Run it
 
-<img src="docs/assets/terminal.svg" alt="Running ./run.sh starts Warden at http://127.0.0.1:8000. Running ./test.sh runs 73 tests, all OK." width="100%"/>
+<img src="docs/assets/terminal.svg" alt="Running ./run.sh starts Warden at http://127.0.0.1:8000. Running ./test.sh runs 74 tests, all OK." width="100%"/>
 
 ```bash
 ./run.sh     # then open http://127.0.0.1:8000
-./test.sh    # run the 73 backend tests
+./test.sh    # run the 74 backend tests
 ```
 
 Python 3.10 or newer, standard library only, nothing to install. With the server off, the page
@@ -159,10 +159,12 @@ docs/           demo script, architecture, research, production plan
 
 | | |
 |---|---|
+| [**User manual**](docs/USER_MANUAL.md) | Every screen, rule, setting and command |
 | [**Demo script**](docs/DEMO.md) | How to present Warden, step by step |
 | [**Architecture**](docs/ARCHITECTURE.md) | How the engine fits together |
 | [**Real-world plan**](docs/REAL_WORLD_PLAN.md) | What it takes to run in production |
 | [**Research**](docs/RESEARCH.md) | Prior work this builds on |
+| [**Privacy**](docs/PRIVACY_POLICY.md) · [**Terms**](docs/TERMS_AND_CONDITIONS.md) | What is stored, and the rules |
 
 <img src="docs/assets/tape.svg" alt="" width="100%"/>
 
